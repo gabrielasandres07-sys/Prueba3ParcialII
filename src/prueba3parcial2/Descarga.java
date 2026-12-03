@@ -18,9 +18,9 @@ public class Descarga implements Runnable {
     private String nombre;
     private JProgressBar barra;
     private int velocidad;
-    private Prueba3Parcial2 ventana;
+    private Ventana ventana;
 
-    public Descarga(String nombre, JProgressBar barra, Prueba3Parcial2 ventana) {
+    public Descarga(String nombre, JProgressBar barra, Ventana ventana) {
         this.nombre = nombre;
         this.barra = barra;
         this.ventana = ventana;
