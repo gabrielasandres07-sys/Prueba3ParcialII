@@ -28,6 +28,8 @@ public class Ventana extends JFrame {
 
     private Thread hilo1, hilo2, hilo3;
 
+    private volatile boolean cancelado = false;
+
     public Ventana() {
         super("Descarga Multiple");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -62,12 +64,15 @@ public class Ventana extends JFrame {
         add(panelBotones, BorderLayout.SOUTH);
 
         btnIniciar.addActionListener(e -> iniciarDescargas());
+        btnCancelar.addActionListener(e -> cancelarDescargas());
 
         pack();
         setLocationRelativeTo(null);
     }
 
     private void iniciarDescargas() {
+        cancelado = false;
+
         bitacora.setText("");
         barra1.setValue(0);
         barra2.setValue(0);
@@ -83,6 +88,22 @@ public class Ventana extends JFrame {
         hilo1.start();
         hilo2.start();
         hilo3.start();
+    }
+
+    private void cancelarDescargas() {
+        cancelado = true;
+
+        hilo1.interrupt();
+        hilo2.interrupt();
+        hilo3.interrupt();
+
+        escribir("Descargas canceladas");
+        btnIniciar.setEnabled(true);
+        btnCancelar.setEnabled(false);
+    }
+
+    public boolean isCancelado() {
+        return cancelado;
     }
 
     public void escribir(String mensaje) {
