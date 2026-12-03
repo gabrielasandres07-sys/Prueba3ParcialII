@@ -1,0 +1,61 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package prueba3parcial2;
+
+import java.util.Random;
+import javax.swing.JProgressBar;
+import javax.swing.SwingUtilities;
+
+/**
+ *
+ * @author USER
+ */
+
+public class Descarga implements Runnable {
+
+    private String nombre;
+    private JProgressBar barra;
+    private int velocidad;
+    private Prueba3Parcial2 ventana;
+
+    public Descarga(String nombre, JProgressBar barra, Prueba3Parcial2 ventana) {
+        this.nombre = nombre;
+        this.barra = barra;
+        this.ventana = ventana;
+
+        Random rand = new Random();
+        this.velocidad = 20 + rand.nextInt(100); 
+    }
+
+    @Override
+    public void run() {
+        ventana.escribir(nombre + ": inicia descarga");
+
+        for (int i = 1; i <= 100; i++) {
+
+            if (ventana.isCancelado()) {
+                return;
+            }
+
+            try {
+                Thread.sleep(velocidad);
+            } catch (InterruptedException e) {
+                return; 
+            }
+
+            int progreso = i;
+            SwingUtilities.invokeLater(() -> barra.setValue(progreso));
+
+            if (i % 10 == 0 && i < 100) {
+                ventana.escribir(nombre + ": descarga al " + i + "%");
+            }
+        }
+
+        if (!ventana.isCancelado()) {
+            ventana.escribir(nombre + ": descarga completada");
+            ventana.descargaTerminada();
+        }
+    }
+}
