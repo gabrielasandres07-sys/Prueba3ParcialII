@@ -31,18 +31,21 @@ public class Descarga implements Runnable {
 
     @Override
     public void run() {
+        long inicio = System.currentTimeMillis();
         ventana.escribir(nombre + ": inicia descarga");
 
         for (int i = 1; i <= 100; i++) {
 
             if (ventana.isCancelado()) {
+                ventana.escribir(nombre + ": cancelado al " + (i - 1) + "%");
                 return;
             }
 
             try {
                 Thread.sleep(velocidad);
             } catch (InterruptedException e) {
-                return; 
+                ventana.escribir(nombre + ": cancelado al " + (i - 1) + "%");
+                return;
             }
 
             int progreso = i;
@@ -54,7 +57,9 @@ public class Descarga implements Runnable {
         }
 
         if (!ventana.isCancelado()) {
-            ventana.escribir(nombre + ": descarga completada");
+            long fin = System.currentTimeMillis();
+            double segundos = (fin - inicio) / 1000.0;
+            ventana.escribir(nombre + ": descarga completada en " + segundos + " segundos");
             ventana.descargaTerminada();
         }
     }

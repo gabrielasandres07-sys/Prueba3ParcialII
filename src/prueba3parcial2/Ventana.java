@@ -126,6 +126,9 @@ public class Ventana extends JFrame {
     }
 
     public void escribir(String mensaje) {
-        SwingUtilities.invokeLater(() -> bitacora.append(mensaje + "\n"));
+        SwingUtilities.invokeLater(() -> {
+            bitacora.append(mensaje + "\n");
+            bitacora.setCaretPosition(bitacora.getDocument().getLength());
+        });
     }
 }
