@@ -29,6 +29,7 @@ public class Ventana extends JFrame {
     private Thread hilo1, hilo2, hilo3;
 
     private volatile boolean cancelado = false;
+    private int completadas = 0;
 
     public Ventana() {
         super("Descarga Multiple");
@@ -72,6 +73,7 @@ public class Ventana extends JFrame {
 
     private void iniciarDescargas() {
         cancelado = false;
+        reiniciarContador();
 
         bitacora.setText("");
         barra1.setValue(0);
@@ -102,8 +104,25 @@ public class Ventana extends JFrame {
         btnCancelar.setEnabled(false);
     }
 
+    private synchronized void reiniciarContador() {
+        completadas = 0;
+    }
+
     public boolean isCancelado() {
         return cancelado;
+    }
+
+    public synchronized void descargaTerminada() {
+        completadas++;
+
+        if (completadas == 3) {
+            escribir("Todas las descargas han finalizado");
+
+            SwingUtilities.invokeLater(() -> {
+                btnIniciar.setEnabled(true);
+                btnCancelar.setEnabled(false);
+            });
+        }
     }
 
     public void escribir(String mensaje) {
