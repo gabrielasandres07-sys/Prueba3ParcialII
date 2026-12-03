@@ -19,11 +19,14 @@ import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import javax.swing.SwingUtilities;
 public class Ventana extends JFrame {
 
     private JProgressBar barra1, barra2, barra3;
     private JButton btnIniciar, btnCancelar;
     private JTextArea bitacora;
+
+    private Thread hilo1, hilo2, hilo3;
 
     public Ventana() {
         super("Descarga Multiple");
@@ -58,7 +61,31 @@ public class Ventana extends JFrame {
         add(new JScrollPane(bitacora), BorderLayout.CENTER);
         add(panelBotones, BorderLayout.SOUTH);
 
+        btnIniciar.addActionListener(e -> iniciarDescargas());
+
         pack();
         setLocationRelativeTo(null);
+    }
+
+    private void iniciarDescargas() {
+        bitacora.setText("");
+        barra1.setValue(0);
+        barra2.setValue(0);
+        barra3.setValue(0);
+
+        btnIniciar.setEnabled(false);
+        btnCancelar.setEnabled(true);
+
+        hilo1 = new Thread(new Descarga("Archivo 1", barra1, this));
+        hilo2 = new Thread(new Descarga("Archivo 2", barra2, this));
+        hilo3 = new Thread(new Descarga("Archivo 3", barra3, this));
+
+        hilo1.start();
+        hilo2.start();
+        hilo3.start();
+    }
+
+    public void escribir(String mensaje) {
+        SwingUtilities.invokeLater(() -> bitacora.append(mensaje + "\n"));
     }
 }
